@@ -3,88 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10151d">
-<title>Stack Focus — ポモドーロタイマー</title>
+<meta name="theme-color" content="#11131b">
+<title>Stack Focus</title>
 <style>
-:root{color-scheme:dark;--bg:#10151d;--panel:#19222e;--panel2:#202c3a;--text:#eef4fb;--muted:#9aabba;--accent:#83d6c5;--line:#2c3a49}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#263b4a 0%,var(--bg) 55%);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
-button,input{font:inherit}
-.app{width:min(100%,900px);margin:0 auto;padding:26px 0 38px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
-.brand{font-weight:800;letter-spacing:.08em;font-size:15px}.brand span{color:var(--accent)}
-.sub{font-size:12px;color:var(--muted);margin-top:4px}
-.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--muted);font-size:12px}
-.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:16px}
-.panel{background:linear-gradient(155deg,#1c2734,#151d27);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 16px 40px #0003}
-.timer-panel{text-align:center}
-.modes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:13px;padding:11px 15px;cursor:pointer;transition:.15s}
-button:active{transform:scale(.98)}
-button:disabled{opacity:.4;cursor:not-allowed}
-.modes button{font-size:13px;padding:9px 13px}
-.modes button.active{background:#24443f;border-color:#4c9a8c;color:#baf5e9}
-.time{font-size:clamp(66px,13vw,112px);font-weight:750;letter-spacing:-.065em;line-height:1.12;font-variant-numeric:tabular-nums;margin:24px 0 8px}
-.status{font-size:13px;color:var(--muted);min-height:20px}
-.progress{height:8px;background:#0c1219;border-radius:20px;overflow:hidden;margin:20px 2px 18px}
-.progress>div{height:100%;width:0;background:linear-gradient(90deg,#70cbbb,#c0e88e);border-radius:20px;transition:width .2s}
-.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.primary{background:var(--accent);border-color:var(--accent);color:#10201e;font-weight:800;min-width:116px}
-.pip{background:#273c50;border-color:#54718a}
-.custom{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0 0;color:var(--muted);font-size:13px}
-.custom input{width:76px;padding:9px 8px;border:1px solid var(--line);border-radius:10px;background:#0e151d;color:var(--text);text-align:center}
-.stack-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
-h2{font-size:15px;margin:0;font-weight:700}
-.small{font-size:12px;color:var(--muted)}
-.stack-frame{height:280px;position:relative;overflow:hidden;border:1px solid #3a4b5d;border-radius:16px;background:linear-gradient(#111a24,#121d27);display:flex;align-items:end;justify-content:center;padding:12px}
-.stack-frame:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.7%,#ffffff08 50%,transparent 50.3%);pointer-events:none}
-.blocks{width:min(100%,250px);height:100%;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:3px;z-index:1}
-.block{width:100%;height:calc((100% - 3px * 7)/8);max-height:29px;border-radius:5px;border:1px solid #ffffff30;box-shadow:inset 0 2px 0 #ffffff25,0 3px 8px #0004;animation:rise .35s ease-out}
-@keyframes rise{from{transform:translateY(18px);opacity:.2}to{transform:translateY(0);opacity:1}}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.stat{background:#111923;border:1px solid var(--line);border-radius:14px;padding:13px}
-.stat strong{display:block;font-size:26px;font-variant-numeric:tabular-nums}.stat span{font-size:11px;color:var(--muted)}
-.history{margin-top:16px}.history-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ffffff0c;font-size:12px;color:var(--muted)}
-.history-row strong{color:var(--text);font-weight:600}
-.note{font-size:11px;line-height:1.6;color:var(--muted);margin:14px 2px 0}
-#pipVideo{position:fixed;width:2px;height:2px;left:0;bottom:0;opacity:.01;pointer-events:none}
-footer{text-align:center;color:#718294;font-size:11px;margin-top:18px}
-@media(max-width:700px){.app{padding-top:18px}.layout{grid-template-columns:1fr}.panel{padding:18px}.stack-frame{height:210px}.time{margin:18px 0 6px}}
-@media(orientation:landscape) and (min-width:701px){.app{padding-top:14px}.layout{grid-template-columns:1.1fr .9fr}.stack-frame{height:235px}.time{font-size:clamp(58px,8vw,88px);margin:14px 0 4px}}
+:root{color-scheme:dark;--bg:#11131b;--panel:#1b1e2a;--muted:#9da3b8;--accent:#a99bff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#29243e 0,var(--bg) 58%);color:#f5f4fb;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px}
+main{width:min(100%,560px);text-align:center}.eyebrow{color:#b9b1ef;letter-spacing:.16em;font-size:.75rem;font-weight:700}
+h1{font-size:clamp(2rem,7vw,3rem);margin:.35rem 0 1.4rem;letter-spacing:-.04em}
+.panel{background:#1b1e2add;border:1px solid #ffffff18;border-radius:28px;padding:clamp(20px,5vw,34px);box-shadow:0 24px 70px #0005}
+.modes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+button,select,input{font:inherit}button{border:0;border-radius:14px;padding:13px 18px;color:#f7f5ff;background:#34384b;font-weight:650;cursor:pointer}
+button:active{transform:scale(.98)}button.primary{background:linear-gradient(135deg,#8f80ff,#b47ee8);color:#171321}
+button:disabled{opacity:.45;cursor:not-allowed}
+.modes button{padding:9px 14px;font-size:.9rem}.modes button.active{background:#51477a}
+.timer{font-variant-numeric:tabular-nums;font-size:clamp(4rem,18vw,7rem);font-weight:750;letter-spacing:-.07em;line-height:1.1;margin:8px 0}
+.status{color:var(--muted);font-size:.95rem;margin:6px 0 20px}
+.progress{height:8px;background:#34384b;border-radius:9px;overflow:hidden;margin:0 auto 24px;max-width:380px}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8f80ff,#ff9fca);border-radius:9px;transition:width .2s}
+.blocks{height:118px;display:flex;align-items:end;justify-content:center;gap:8px;margin:14px auto 24px;max-width:380px}
+.block{width:34px;border-radius:8px 8px 5px 5px;background:linear-gradient(180deg,#ffc0d9,#9d8bff);box-shadow:0 5px 18px #b79cff33;transition:height .25s}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.settings{display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px;color:var(--muted);font-size:.9rem}
+input{width:68px;padding:9px;border-radius:10px;border:1px solid #44485d;background:#11131b;color:white;text-align:center}
+.stats{margin-top:22px;color:var(--muted);font-size:.9rem}
+.note{font-size:.82rem;color:#aeb2c3;line-height:1.55;margin:18px auto 0;max-width:430px}
+#pipVideo{position:fixed;width:2px;height:2px;right:0;bottom:0;opacity:.01;pointer-events:none}
 </style>
 </head>
 <body>
-<div class="app">
-<header><div><div class="brand">STACK <span>FOCUS</span></div><div class="sub">ひとつずつ、積み上げる。</div></div><div class="pill" id="todayLabel">TODAY</div></header>
-<main class="layout">
-<section class="panel timer-panel">
-  <div class="modes">
-    <button class="active" data-mode="focus">25分集中</button>
-    <button data-mode="break">5分休憩</button>
-  </div>
-  <div class="time" id="time">25:00</div>
-  <div class="status" id="status" aria-live="polite">準備できたらスタート</div>
-  <div class="progress"><div id="progress"></div></div>
-  <div class="controls">
-    <button class="primary" id="startBtn">スタート</button>
-    <button id="resetBtn">リセット</button>
-    <button class="pip" id="pipBtn">小窓（PiP）表示</button>
-  </div>
-  <div class="custom">カスタム時間 <input id="customMinutes" type="number" min="1" max="120" value="25" inputmode="numeric" aria-label="分数"> 分 <button id="applyCustom">設定</button></div>
-  <p class="note">PiP中も終了予定時刻から残り時間を再計算します。小窓表示を始めるには、まず一度このボタンをタップしてください。</p>
-</section>
-<section class="panel">
-  <div class="stack-head"><h2>今日の積み上げ</h2><span class="small" id="stackCaption">集中セッション</span></div>
-  <div class="stack-frame"><div class="blocks" id="blocks" aria-label="集中の進捗ブロック"></div></div>
-  <div class="stats">
-    <div class="stat"><strong id="count">0</strong><span>完了ブロック</span></div>
-    <div class="stat"><strong id="minutesDone">0</strong><span>集中した分数</span></div>
-  </div>
-  <div class="history"><div class="stack-head"><h2>今日の記録</h2><span class="small" id="historyDate"></span></div><div id="historyList"><div class="history-row"><span>まだ記録はありません</span><strong>—</strong></div></div></div>
-</section>
+<main>
+  <div class="eyebrow">FOCUS, ONE BLOCK AT A TIME</div>
+  <h1>Stack Focus</h1>
+  <section class="panel">
+    <div class="modes">
+      <button class="active" id="focusMode">集中 25分</button>
+      <button id="breakMode">休憩 5分</button>
+      <button id="customMode">カスタム</button>
+    </div>
+    <div class="timer" id="timer">25:00</div>
+    <div class="status" id="status">準備ができたらスタート</div>
+    <div class="progress"><i id="progress"></i></div>
+    <div class="blocks" id="blocks" aria-label="積み上がったブロック"></div>
+    <div class="controls">
+      <button class="primary" id="startBtn">スタート</button>
+      <button id="resetBtn">リセット</button>
+      <button id="pipBtn">小窓で表示</button>
+    </div>
+    <div class="settings" id="customSettings" hidden>
+      <label for="minutes">時間（分）</label>
+      <input id="minutes" type="number" min="1" max="120" value="25">
+      <button id="applyCustom">設定</button>
+    </div>
+    <div class="stats" id="stats">今日の完了：0 セッション</div>
+  </section>
+  <p class="note">小窓表示は、まず「スタート」を押してから「小窓で表示」を押してください。iPadではSafariのタブで開いて操作してください。</p>
 </main>
-<footer>STACK FOCUS · 集中の時間を、目に見えるかたちに。</footer>
-</div>
 <video id="pipVideo" playsinline muted autoplay></video>
 <script>
 (() => {
@@ -93,100 +66,147 @@ footer{text-align:center;color:#718294;font-size:11px;margin-top:18px}
   canvas.width = 640; canvas.height = 360;
   const ctx = canvas.getContext('2d');
   const video = $('pipVideo');
-  let stream = null, mode = 'focus', durationMs = 25*60*1000;
-  let remainingMs = durationMs, endAt = null, running = false, ticker = null;
-  let completed = 0, audioContext = null;
-  const colors = ['#71d5c2','#f2c66d','#f28f9b','#9b9af5','#80b9ed','#b4d77b','#e9a6d7','#f29d69'];
-  const dateKey = () => new Date().toLocaleDateString('sv-SE');
-  const readHistory = () => { try{return JSON.parse(localStorage.getItem('stack-focus-history')||'{}')}catch{return {}} };
-  const saveHistory = h => localStorage.setItem('stack-focus-history',JSON.stringify(h));
-  const todayData = () => readHistory()[dateKey()] || {count:0,minutes:0,items:[]};
-  function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000));return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
-  function currentRemaining(){return running ? Math.max(0,endAt-Date.now()) : remainingMs}
-  function progress(){return Math.min(1,Math.max(0,1-currentRemaining()/durationMs))}
+
+  let mode = 'focus', duration = 25 * 60, remaining = duration;
+  let endAt = null, running = false, interval = null, stream = null;
+  let blocks = 0, audioCtx = null;
+
+  function todayKey(){ return 'stack-focus-' + new Date().toLocaleDateString('sv-SE'); }
+  function getCount(){ return Number(localStorage.getItem(todayKey()) || 0); }
+  function updateStats(){ $('stats').textContent = `今日の完了：${getCount()} セッション`; }
+  function mmss(sec){ sec=Math.max(0,Math.ceil(sec)); return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`; }
+
   function drawCanvas(){
-    const w=canvas.width,h=canvas.height,p=progress(), left=currentRemaining();
-    ctx.fillStyle='#101923';ctx.fillRect(0,0,w,h);
-    const grd=ctx.createLinearGradient(0,0,w,h);grd.addColorStop(0,'#1c2b38');grd.addColorStop(1,'#111923');ctx.fillStyle=grd;ctx.fillRect(0,0,w,h);
-    ctx.fillStyle='#a9bdc9';ctx.font='600 22px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(mode==='focus'?'STACK FOCUS':'REST MODE',w/2,52);
-    ctx.fillStyle='#f3f8fc';ctx.font='700 100px system-ui,sans-serif';ctx.fillText(fmt(left),w/2,166);
-    ctx.fillStyle='#344653';ctx.fillRect(74,194,w-148,8);ctx.fillStyle='#83d6c5';ctx.fillRect(74,194,(w-148)*p,8);
-    const n=Math.floor(p*8), bw=54,bh=18,gap=5,base=310;
-    for(let i=0;i<n;i++){const x=w/2-bw/2+(i%2===0?-3:3);const y=base-(Math.floor(i/2)+1)*(bh+gap);ctx.fillStyle=colors[i%colors.length];ctx.fillRect(x,y,bw,bh);ctx.strokeStyle='#ffffff55';ctx.strokeRect(x+.5,y+.5,bw-1,bh-1)}
-    ctx.fillStyle='#9aabba';ctx.font='18px system-ui,sans-serif';ctx.fillText(running?'STAY IN THE FLOW':(left===0?'SESSION COMPLETE':'READY WHEN YOU ARE'),w/2,344);
+    const w=canvas.width,h=canvas.height;
+    const grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,'#171827');grad.addColorStop(1,'#33294b');
+    ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='#c8c0f4';ctx.font='bold 22px system-ui';ctx.textAlign='center';
+    ctx.fillText(mode==='focus'?'FOCUS':'BREAK',w/2,55);
+    ctx.fillStyle='#fff';ctx.font='bold 92px system-ui';
+    ctx.fillText(mmss(remaining),w/2,165);
+    ctx.fillStyle='#ffffff28';ctx.fillRect(100,205,440,9);
+    ctx.fillStyle='#b49bff';ctx.fillRect(100,205,440*Math.max(0,Math.min(1,1-remaining/duration)),9);
+    const count=Math.min(12,Math.max(1,Math.ceil((duration-remaining)/Math.max(1,duration/12))));
+    for(let i=0;i<count;i++){
+      const bh=18+(i%4)*9, bw=24, x=w/2-(count*(bw+7)-7)/2+i*(bw+7);
+      const colors=['#ffb8d2','#c4a7ff','#91d9e8','#ffd28e'];
+      ctx.fillStyle=colors[i%colors.length];ctx.beginPath();ctx.roundRect(x,315-bh,bw,bh,5);ctx.fill();
+    }
+  }
+  function drawBlocks(){
+    const n=Math.min(12,Math.max(0,Math.ceil((duration-remaining)/Math.max(1,duration/12))));
+    $('blocks').innerHTML='';
+    for(let i=0;i<n;i++){const b=document.createElement('div');b.className='block';b.style.height=(24+(i%4)*17)+'px';$('blocks').appendChild(b);}
   }
   function render(){
-    const left=currentRemaining(), p=progress();
-    $('time').textContent=fmt(left);$('progress').style.width=(p*100)+'%';
-    $('status').textContent=running?'集中しています':(left===0?'セッション完了！':(remainingMs<durationMs?'一時停止中':'準備できたらスタート'));
-    const n=Math.floor(p*8);$('blocks').innerHTML='';
-    for(let i=0;i<n;i++){const b=document.createElement('div');b.className='block';b.style.background=colors[i%colors.length];$('blocks').appendChild(b)}
-    drawCanvas();
+    $('timer').textContent=mmss(remaining);
+    $('progress').style.width=(100*(1-remaining/duration))+'%';
+    $('status').textContent=running?'進行中':(remaining===0?'完了！':'準備ができたらスタート');
+    $('startBtn').textContent=running?'一時停止':'スタート';
+    drawBlocks();drawCanvas();
   }
-  function renderHistory(){
-    const d=todayData();$('count').textContent=d.count;$('minutesDone').textContent=d.minutes;
-    $('todayLabel').textContent=new Date().toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'short'});
-    $('historyDate').textContent=dateKey();
-    $('historyList').innerHTML='';
-    if(!d.items.length){$('historyList').innerHTML='<div class="history-row"><span>まだ記録はありません</span><strong>—</strong></div>';return}
-    d.items.slice().reverse().slice(0,5).forEach((item,i)=>{const row=document.createElement('div');row.className='history-row';const l=document.createElement('span');l.textContent=`${item.time} · 集中 ${item.minutes}分`;const r=document.createElement('strong');r.textContent=`ブロック ${d.items.length-i}`;row.append(l,r);$('historyList').appendChild(row)});
+  function ensureStream(){
+    if(stream) return;
+    if(!canvas.captureStream) throw new Error('このSafariではCanvas映像の取得に対応していません。');
+    stream=canvas.captureStream(30);
+    video.srcObject=stream;
   }
-  function beep(){
-    try{audioContext ||= new (window.AudioContext||window.webkitAudioContext)();if(audioContext.state==='suspended')audioContext.resume();
-      const now=audioContext.currentTime;[660,880,990].forEach((f,i)=>{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,now+i*.19);g.gain.exponentialRampToValueAtTime(.12,now+i*.19+.025);g.gain.exponentialRampToValueAtTime(.0001,now+i*.19+.16);o.connect(g);g.connect(audioContext.destination);o.start(now+i*.19);o.stop(now+i*.19+.18)});
-    }catch(e){console.warn('Audio unavailable',e)}
+  async function primeVideo(){
+    try{
+      ensureStream();
+      // This is called from the Start button's user gesture, separately from the PiP request.
+      await video.play();
+      $('status').textContent='再生準備完了。小窓ボタンを押せます。';
+    }catch(e){
+      $('status').textContent='小窓用映像の再生準備に失敗しました。もう一度スタートしてください。';
+      console.error('video.play()',e);
+    }
+  }
+  function chime(){
+    try{
+      audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==='suspended') audioCtx.resume();
+      const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+      osc.frequency.value=660;gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+.03);
+      gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.7);
+      osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.72);
+    }catch(e){console.warn(e);}
   }
   function finish(){
-    running=false;clearInterval(ticker);ticker=null;remainingMs=0;endAt=null;
-    if(mode==='focus'){
-      const h=readHistory(),key=dateKey(),d=h[key]||{count:0,minutes:0,items:[]};
-      d.count++;d.minutes+=Math.round(durationMs/60000);d.items.push({time:new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}),minutes:Math.round(durationMs/60000)});
-      h[key]=d;saveHistory(h);renderHistory();
-    }
-    $('startBtn').textContent='スタート';beep();render();
+    running=false;remaining=0;
+    if(mode==='focus'){localStorage.setItem(todayKey(),String(getCount()+1));updateStats();}
+    chime();render();
   }
-  function tick(){if(!running)return;remainingMs=Math.max(0,endAt-Date.now());if(remainingMs<=0){finish();return}render()}
-  function start(){
-    if(running)return;
-    if(remainingMs<=0)remainingMs=durationMs;
-    endAt=Date.now()+remainingMs;running=true;$('startBtn').textContent='一時停止';
-    if(audioContext?.state==='suspended')audioContext.resume();
-    ticker=setInterval(tick,200);render();
+  function tick(){
+    if(!running||endAt===null)return;
+    remaining=Math.max(0,(endAt-Date.now())/1000);
+    if(remaining<=0){finish();return;}
+    render();
   }
-  function pause(){if(!running)return;remainingMs=Math.max(0,endAt-Date.now());running=false;endAt=null;clearInterval(ticker);ticker=null;$('startBtn').textContent='再開';render()}
-  function reset(){running=false;clearInterval(ticker);ticker=null;endAt=null;remainingMs=durationMs;$('startBtn').textContent='スタート';render()}
-  function setMode(next){
-    mode=next;durationMs=(mode==='focus'?25:5)*60000;remainingMs=durationMs;
-    document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
-    $('customMinutes').value=durationMs/60000;reset();
-    $('stackCaption').textContent=mode==='focus'?'集中セッション':'休憩中';
+  function startPause(){
+    if(running){tick();running=false;endAt=null;clearInterval(interval);interval=null;render();return;}
+    running=true;endAt=Date.now()+remaining*1000;
+    if(!interval)interval=setInterval(tick,200);
+    render();
+    // Prepare the muted video on this separate, explicit user interaction.
+    primeVideo();
   }
-  $('startBtn').addEventListener('click',()=>running?pause():start());
-  $('resetBtn').addEventListener('click',reset);
-  document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
-  $('applyCustom').addEventListener('click',()=>{
-    const m=Number($('customMinutes').value);if(!Number.isInteger(m)||m<1||m>120){$('customMinutes').focus();return}
-    mode='focus';document.querySelectorAll('[data-mode]').forEach(b=>b.classList.remove('active'));
-    durationMs=m*60000;remainingMs=durationMs;running=false;clearInterval(ticker);ticker=null;endAt=null;
-    $('startBtn').textContent='スタート';$('stackCaption').textContent='カスタム集中';render();
-  });
-  async function enterPip(){
+  function reset(){running=false;endAt=null;clearInterval(interval);interval=null;remaining=duration;render();}
+  function setMode(next,mins){
+    mode=next;duration=mins*60;remaining=duration;reset();
+    $('focusMode').classList.toggle('active',next==='focus');
+    $('breakMode').classList.toggle('active',next==='break');
+    $('customMode').classList.toggle('active',next==='custom');
+    $('customSettings').hidden=next!=='custom';
+    $('focusMode').textContent='集中 25分';$('breakMode').textContent='休憩 5分';
+    render();
+  }
+
+  $('focusMode').onclick=()=>setMode('focus',25);
+  $('breakMode').onclick=()=>setMode('break',5);
+  $('customMode').onclick=()=>{ $('customSettings').hidden=!$('customSettings').hidden; };
+  $('applyCustom').onclick=()=>{
+    const m=Math.max(1,Math.min(120,Number($('minutes').value)||25));
+    $('minutes').value=m;setMode('custom',m);
+  };
+  $('startBtn').onclick=startPause;
+  $('resetBtn').onclick=reset;
+
+  $('pipBtn').addEventListener('click',()=>{
+    // IMPORTANT: do not await anything before requesting PiP. The request must
+    // be made synchronously inside this click handler to retain user activation.
     try{
-      if(!stream){
-        if(!canvas.captureStream)throw new Error('このSafariでは canvas.captureStream() が利用できません。');
-        stream=canvas.captureStream(30);video.srcObject=stream;
+      if(!stream || video.paused || video.readyState < 2){
+        alert('小窓用映像の準備がまだできていません。\n「スタート」を押して映像を準備してから、もう一度お試しください。');
+        return;
       }
-      drawCanvas();
-      await video.play();
-      if(typeof video.requestPictureInPicture==='function')await video.requestPictureInPicture();
-      else if(typeof video.webkitSetPresentationMode==='function')video.webkitSetPresentationMode('picture-in-picture');
-      else throw new Error('この環境ではVideo PiP APIが利用できません。');
-    }catch(e){alert('PiPを開始できませんでした。Safariでページを開き、もう一度タップしてください。\n\n'+(e.message||e))}
-  }
-  $('pipBtn').addEventListener('click',enterPip);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
-  window.addEventListener('pagehide',()=>{if(running){remainingMs=Math.max(0,endAt-Date.now())}});
-  render();renderHistory();
+      if(typeof video.webkitSetPresentationMode==='function'){
+        if(typeof video.webkitSupportsPresentationMode==='function' &&
+           !video.webkitSupportsPresentationMode('picture-in-picture')){
+          alert('このSafariでは現在Video PiPを利用できないと判定されました。');
+          return;
+        }
+        video.webkitSetPresentationMode('picture-in-picture');
+        return;
+      }
+      if(typeof video.requestPictureInPicture==='function'){
+        video.requestPictureInPicture().catch(e=>{
+          alert(`PiPエラー: ${e.name||'Error'}\n${e.message||''}`);
+        });
+        return;
+      }
+      alert('このブラウザではVideo PiP APIが見つかりません。');
+    }catch(e){
+      alert(`PiPエラー: ${e.name||'Error'}\n${e.message||''}`);
+    }
+  });
+
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
+  ensureStream();
+  render();updateStats();
+  // Keep the canvas frames fresh for the captured video stream.
+  setInterval(drawCanvas,100);
 })();
 </script>
 </body>
